@@ -7,6 +7,10 @@ client connects to the server, logs in, and can send messages and transfer
 files. The server handles one client at a time and keeps running after a
 client disconnects.
 
+
+
+
+A TCP client to server connection application written using python socket libraries. The client connects to server 
 ## Required Dependencies
 
 - Python 3 (tested on Python 3.14)
@@ -15,17 +19,17 @@ client disconnects.
 
 ## How to Run
 
-You need two terminals: one for the server, one for the client.
+Two terminals are needed: one for the server the other for the client.
 
-**1. Start the server** (in the first terminal):
+1. In the first terminal type:
 
 ```bash
 python3 server.py
 ```
 
-The server will start listening on `127.0.0.1:65432`.
+Then server starts listening on `127.0.0.1:65432`.
 
-**2. Start the client** (in a second terminal):
+2. In the second terminal type:
 
 ```bash
 python3 client.py
@@ -64,19 +68,5 @@ CP372-Assignment1/
 └── received_files/    # Files sent via FILE are saved here (created automatically)
 ```
 
-## Notes
 
-- You must `LOGIN` with a valid username before using `MSG` or `FILE`.
-- Files received from the client are saved into the `received_files/` folder,
-  which the server creates automatically if it doesn't exist.
 
-## Testing
-
-The application was tested for the following cases:
-
-- Server starts and accepts a client connection
-- Valid login succeeds; invalid username is rejected
-- Messages are received and acknowledged by the server
-- Files are transferred from client to server and saved correctly
-- Sending a non-existent file produces an error message
-- Client disconnects cleanly and the server keeps running for the next client
